@@ -1,0 +1,28 @@
+# --- Clock ---
+NET "clk"           LOC = "T9";   # 50 MHz System Clock
+
+# --- Buttons ---
+NET "btn_reset"     LOC = "M13";  # Reset Button
+NET "btn_play"      LOC = "M14";  # Pause/Play Button
+
+# --- Switches (Selection) ---
+NET "sw0"           LOC = "F12";  # Select Switch 0
+NET "sw1"           LOC = "G12";  # Select Switch 1
+
+# --- 7-Segment Display (Cathodes) ---
+# Mapping seg[0]=A, seg[1]=B ... seg[6]=G, seg[7]=DP
+NET "seg[0]"        LOC = "E14";  # Segment A
+NET "seg[1]"        LOC = "G13";  # Segment B
+NET "seg[2]"        LOC = "N15";  # Segment C
+NET "seg[3]"        LOC = "P15";  # Segment D
+NET "seg[4]"        LOC = "R16";  # Segment E
+NET "seg[5]"        LOC = "F13";  # Segment F
+NET "seg[6]"        LOC = "N16";  # Segment G
+NET "seg[7]"        LOC = "P16";  # Decimal Point (DP)
+
+# --- 7-Segment Display (Anodes) ---
+# Active Low usually activates the digit
+NET "an[3]"         LOC = "E13";  # Left-most digit
+NET "an[2]"         LOC = "F14";
+NET "an[1]"         LOC = "G14";
+NET "an[0]"         LOC = "D14";  # Right-most digit

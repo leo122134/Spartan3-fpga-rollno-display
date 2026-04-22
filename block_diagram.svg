@@ -1,0 +1,173 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+  <!-- Background -->
+  <rect width="900" height="620" fill="#0d1117"/>
+  
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#58a6ff" letter-spacing="4">TOP_MODULE — bigD</text>
+  <line x1="80" y1="48" x2="820" y2="48" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ─── INPUTS (left column) ─── -->
+  <!-- clk -->
+  <text x="20" y="120" font-size="11" fill="#8b949e">clk_50MHz</text>
+  <line x1="110" y1="117" x2="155" y2="117" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- btn_play -->
+  <text x="20" y="165" font-size="11" fill="#8b949e">btn_play</text>
+  <line x1="95" y1="162" x2="155" y2="162" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- btn_reset -->
+  <text x="20" y="210" font-size="11" fill="#8b949e">btn_reset</text>
+  <line x1="103" y1="207" x2="155" y2="207" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- sw0 -->
+  <text x="20" y="490" font-size="11" fill="#8b949e">sw0</text>
+  <line x1="55" y1="487" x2="340" y2="487" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- sw1 -->
+  <text x="20" y="520" font-size="11" fill="#8b949e">sw1</text>
+  <line x1="55" y1="517" x2="340" y2="517" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ─── CLOCK DIVIDER ─── -->
+  <rect x="155" y="85" width="145" height="155" rx="6" fill="#161b22" stroke="#238636" stroke-width="1.5"/>
+  <text x="227" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#3fb950">clock_divider</text>
+  <line x1="155" y1="112" x2="300" y2="112" stroke="#238636" stroke-width="0.5"/>
+  <text x="163" y="130" font-size="10" fill="#8b949e">in: clk, rst</text>
+  <text x="163" y="150" font-size="10" fill="#3fb950">→ clk_500Hz</text>
+  <text x="163" y="168" font-size="10" fill="#3fb950">→ clk_100Hz</text>
+  <text x="163" y="186" font-size="10" fill="#3fb950">→ clk_scroll</text>
+  <text x="163" y="228" font-size="9" fill="#6e7681">50MHz→500Hz</text>
+  <text x="163" y="241" font-size="9" fill="#6e7681">50MHz→100Hz</text>
+
+  <!-- ─── DEBOUNCE ─── -->
+  <rect x="155" y="265" width="145" height="90" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text x="227" y="284" text-anchor="middle" font-size="12" font-weight="bold" fill="#e3b341">debounce</text>
+  <line x1="155" y1="291" x2="300" y2="291" stroke="#d29922" stroke-width="0.5"/>
+  <text x="163" y="308" font-size="10" fill="#8b949e">in: clk_100Hz</text>
+  <text x="163" y="323" font-size="10" fill="#8b949e">    btn_play</text>
+  <text x="163" y="341" font-size="10" fill="#e3b341">→ btn_clean</text>
+
+  <!-- ─── PAUSE/PLAY FSM ─── -->
+  <rect x="370" y="265" width="150" height="90" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text x="445" y="284" text-anchor="middle" font-size="12" font-weight="bold" fill="#e3b341">pause_play_fsm</text>
+  <line x1="370" y1="291" x2="520" y2="291" stroke="#d29922" stroke-width="0.5"/>
+  <text x="378" y="308" font-size="10" fill="#8b949e">in: btn_clean</text>
+  <text x="378" y="323" font-size="10" fill="#8b949e">    clk, rst</text>
+  <text x="378" y="341" font-size="10" fill="#e3b341">→ scroll_en</text>
+
+  <!-- debounce → pause_play -->
+  <line x1="300" y1="310" x2="370" y2="310" stroke="#e3b341" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="312" y="304" font-size="9" fill="#6e7681">btn_clean</text>
+
+  <!-- ─── REG MUX ─── -->
+  <rect x="340" y="455" width="160" height="100" rx="6" fill="#161b22" stroke="#8957e5" stroke-width="1.5"/>
+  <text x="420" y="474" text-anchor="middle" font-size="12" font-weight="bold" fill="#a371f7">reg_mux</text>
+  <line x1="340" y1="481" x2="500" y2="481" stroke="#8957e5" stroke-width="0.5"/>
+  <text x="348" y="498" font-size="10" fill="#8b949e">in: sw0, sw1</text>
+  <text x="348" y="515" font-size="10" fill="#a371f7">→ 128-bit data</text>
+  <text x="348" y="532" font-size="9" fill="#6e7681">SP24-ELC-124/005/091</text>
+  <text x="348" y="546" font-size="9" fill="#6e7681">or DLD FINAL</text>
+
+  <!-- ─── ROTARY ENGINE ─── -->
+  <rect x="370" y="80" width="160" height="120" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="450" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#58a6ff">rotary_engine</text>
+  <line x1="370" y1="107" x2="530" y2="107" stroke="#1f6feb" stroke-width="0.5"/>
+  <text x="378" y="124" font-size="10" fill="#8b949e">in: 128-bit data</text>
+  <text x="378" y="140" font-size="10" fill="#8b949e">    clk_scroll</text>
+  <text x="378" y="156" font-size="10" fill="#8b949e">    scroll_en</text>
+  <text x="378" y="174" font-size="10" fill="#58a6ff">→ 32-bit window</text>
+  <text x="378" y="190" font-size="9" fill="#6e7681">rotates 8-bit chars</text>
+
+  <!-- ─── DISPLAY INTERFACE ─── -->
+  <rect x="595" y="130" width="160" height="120" rx="6" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="675" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#f78166">display_interface</text>
+  <line x1="595" y1="157" x2="755" y2="157" stroke="#da3633" stroke-width="0.5"/>
+  <text x="603" y="174" font-size="10" fill="#8b949e">in: clk_500Hz</text>
+  <text x="603" y="190" font-size="10" fill="#8b949e">    32-bit data</text>
+  <text x="603" y="208" font-size="10" fill="#f78166">→ seg[7:0]</text>
+  <text x="603" y="224" font-size="10" fill="#f78166">→ an[3:0]</text>
+  <text x="603" y="242" font-size="9" fill="#6e7681">4-digit mux @ 500Hz</text>
+
+  <!-- ─── 7-SEG DISPLAY (physical) ─── -->
+  <rect x="770" y="155" width="100" height="75" rx="4" fill="#0d1117" stroke="#f78166" stroke-width="2"/>
+  <text x="820" y="174" text-anchor="middle" font-size="10" font-weight="bold" fill="#f78166">7-SEG</text>
+  <text x="820" y="190" text-anchor="middle" font-size="10" fill="#f78166">DISPLAY</text>
+  <text x="820" y="207" text-anchor="middle" font-size="22" fill="#f78166" letter-spacing="2">▣▣▣▣</text>
+  <text x="820" y="226" text-anchor="middle" font-size="9" fill="#6e7681">Spartan-3 Board</text>
+
+  <!-- ─── WIRES ─── -->
+  <!-- clk → clock_divider (already done via input lines) -->
+
+  <!-- clk_100Hz → debounce -->
+  <line x1="300" y1="168" x2="330" y2="168" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="330" y1="168" x2="330" y2="310" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="330" y1="310" x2="340" y2="310" stroke="#3fb950" stroke-width="1.5"/>  
+  <!-- wait, debounce starts at x=155 -->
+
+  <!-- clk_scroll → rotary_engine -->
+  <line x1="300" y1="186" x2="345" y2="186" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="345" y1="186" x2="345" y2="140" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="345" y1="140" x2="370" y2="140" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <text x="306" y="180" font-size="9" fill="#3fb950">scroll</text>
+
+  <!-- clk_500Hz → display_interface -->
+  <line x1="300" y1="150" x2="560" y2="150" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="560" y1="150" x2="560" y2="174" stroke="#3fb950" stroke-width="1.5"/>
+  <line x1="560" y1="174" x2="595" y2="174" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <text x="400" y="144" font-size="9" fill="#3fb950">500Hz</text>
+
+  <!-- scroll_en → rotary_engine -->
+  <line x1="520" y1="310" x2="560" y2="310" stroke="#e3b341" stroke-width="1.5"/>
+  <line x1="560" y1="310" x2="560" y2="156" stroke="#e3b341" stroke-width="1.5"/>
+  <line x1="560" y1="156" x2="530" y2="156" stroke="#e3b341" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="524" y="304" font-size="9" fill="#e3b341">en</text>
+
+  <!-- reg_mux → rotary_engine (128-bit) -->
+  <line x1="420" y1="455" x2="420" y2="200" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arr4)"/>
+  <text x="425" y="380" font-size="9" fill="#a371f7">128-bit</text>
+
+  <!-- rotary_engine → display_interface (32-bit) -->
+  <line x1="530" y1="140" x2="595" y2="190" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="540" y="162" font-size="9" fill="#58a6ff">32-bit</text>
+
+  <!-- display_interface → 7-seg -->
+  <line x1="755" y1="190" x2="770" y2="190" stroke="#f78166" stroke-width="2" marker-end="url(#arr5)"/>
+  <text x="756" y="184" font-size="9" fill="#f78166">seg/an</text>
+
+  <!-- reset line across top -->
+  <line x1="103" y1="207" x2="130" y2="207" stroke="#ff7b72" stroke-width="1.5"/>
+  <line x1="130" y1="207" x2="130" y2="560" stroke="#ff7b72" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="133" y="560" font-size="9" fill="#ff7b72">master_reset (broadcast)</text>
+
+  <!-- ─── PIN CONSTRAINTS BOX ─── -->
+  <rect x="595" y="390" width="275" height="185" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="732" y="410" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b949e">Spartan3.ucf — Pin Map</text>
+  <line x1="595" y1="416" x2="870" y2="416" stroke="#30363d" stroke-width="0.5"/>
+  <text x="603" y="432" font-size="10" fill="#58a6ff">clk       → T9   (50MHz)</text>
+  <text x="603" y="448" font-size="10" fill="#ff7b72">btn_reset → M13</text>
+  <text x="603" y="464" font-size="10" fill="#e3b341">btn_play  → M14</text>
+  <text x="603" y="480" font-size="10" fill="#a371f7">sw0       → F12</text>
+  <text x="603" y="496" font-size="10" fill="#a371f7">sw1       → G12</text>
+  <text x="603" y="512" font-size="10" fill="#f78166">seg[0..7] → E14..P16</text>
+  <text x="603" y="528" font-size="10" fill="#f78166">an[0..3]  → D14..E13</text>
+  <text x="603" y="548" font-size="9" fill="#6e7681">Xilinx ISE / Spartan-3 XC3S200</text>
+  <text x="603" y="564" font-size="9" fill="#6e7681">Target: Nexys/Basys Spartan-3 board</text>
+
+  <!-- ─── ARROWHEAD MARKERS ─── -->
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e3b341"/>
+    </marker>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#a371f7"/>
+    </marker>
+    <marker id="arr5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#f78166"/>
+    </marker>
+  </defs>
+</svg>
